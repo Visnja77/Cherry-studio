@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moja dva golgetera — primer</title>
+<meta name="claude:search" content="Novogodišnja čestitka na jednoj strani, poklon od mame za dva sina fudbalera. Primer sa izmišljenim imenima. Ilustracija porodičnih kola koja noću jure između treninga i turnira, sa loptama na krovu i snegom, i kratka mamina poruka. Pozadina je tamnozeleni teren u prugama, sa semaforom sezone i dugmetom za muziku.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moja dva golgetera — primer čestitke">
+<meta property="og:description" content="Novogodišnja čestitka od mame">
+<meta property="og:image" content="https://cherrystudio.site/pokloni/pregled.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://cherrystudio.site/pokloni/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--deep:#0b1a2e;--grass:#1f8a4c;--ink:#f6f8ff;--soft:#c4d2ea;--lime:#c6f432;--gold:#ffc94a;--red:#ff5a4f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:repeating-linear-gradient(90deg,#0f3d26 0 90px,#0b3320 90px 180px);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+#sn{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sn" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="b" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5" fill="#fff" stroke="#0b1a2e" stroke-width="1.5"/><path d="M20 12l7 5-2.7 8.3h-8.6L13 17z" fill="#0b1a2e"/><path d="M20 12V3.5M27 17l8-2.6M24.3 25.3l5 6.8M15.7 25.3l-5 6.8M13 17l-8-2.6" stroke="#0b1a2e" stroke-width="1.5"/><path d="M14 4.5l6-1 6 1-2 4h-8zM35.5 13l1.5 6-1.5 6.5-3.6-2.2.8-7zM30 33l-5 3.5-5.5.5 1-4 6-2.5zM10 33l5 3.5 5.5.5-1-4-6-2.5zM4.5 13L3 19l1.5 6.5 3.6-2.2-.8-7z" fill="#0b1a2e"/></symbol>
+ <symbol id="hat" viewBox="0 0 84 66"><path d="M10 54C16 30 32 9 54 7c12-1 21 6 23 15l-9 2c-4-6-10-6-14-2-8 10 12 20 18 32z" fill="#e0342c"/><rect x="4" y="48" width="74" height="15" rx="7.5" fill="#fff"/><circle cx="76" cy="22" r="7.5" fill="#fff"/></symbol>
+</svg>
+
+<style>
+.card{max-width:1200px;margin:auto;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:40px;padding:32px 20px}
+.pic{border-radius:26px;overflow:hidden;box-shadow:0 30px 80px #0009;background:#0f2440}
+.pic svg.scene{display:block;width:100%;height:auto}
+.car{animation:bump .5s ease-in-out infinite}
+@keyframes bump{50%{transform:translateY(-3px)}}
+.wh{transform-box:fill-box;transform-origin:center;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dash{animation:road 1s linear infinite}
+@keyframes road{to{transform:translateX(-120px)}}
+.glow{animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{opacity:.55}}
+.sign{animation:pass 7s linear infinite}
+.sign.s2{animation-delay:-3.5s}
+@keyframes pass{from{transform:translateX(700px)}to{transform:translateX(-260px)}}
+.to{color:var(--lime);font-weight:700;margin:0 0 6px}
+h1{font:800 clamp(46px,8vw,88px)/1 "Baloo 2",sans-serif;margin:0 0 18px}
+h1 .bb{white-space:nowrap}
+h1 svg{width:.62em;height:.62em;vertical-align:-.02em;animation:roll 3s ease-in-out infinite}
+h1 svg+svg{margin-left:.06em;animation-delay:.4s}
+@keyframes roll{0%,100%{transform:rotate(0)}50%{transform:rotate(25deg) translateY(-.08em)}}
+.t{font-size:18.5px;color:var(--soft);margin:0 0 14px;max-width:31em}
+.t b{color:var(--ink)}
+.wish{font:600 clamp(28px,4vw,38px)/1.2 Caveat,cursive;color:var(--gold);margin:22px 0 4px}
+.sig{font:600 25px/1.3 Caveat,cursive;color:var(--lime);margin:0}
+@media(max-width:780px){.card{grid-template-columns:1fr;gap:24px;padding-top:16px}}
+</style>
+<main class="card">
+ <div class="pic">
+  <svg class="scene" viewBox="0 0 600 440" role="img" aria-label="Porodična kola sa dve fudbalske lopte na krovu jure noću pored stadiona, između table za trening i table za turnir">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#091629"/><stop offset="1" stop-color="#17345c"/></linearGradient>
+    <radialGradient id="lg" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fff7d6" stop-opacity=".55"/><stop offset="1" stop-color="#fff7d6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3b0" stop-opacity=".7"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></linearGradient>
+   </defs>
+   <rect width="600" height="440" fill="url(#sky)"/>
+   <g fill="#fff"><circle cx="60" cy="40" r="1.6"/><circle cx="150" cy="70" r="1.2"/><circle cx="300" cy="30" r="1.8"/><circle cx="420" cy="62" r="1.3"/><circle cx="540" cy="36" r="1.6"/><circle cx="250" cy="90" r="1"/></g>
+   <circle cx="510" cy="80" r="26" fill="#fdf3c8"/><circle cx="521" cy="72" r="24" fill="#122a4b"/>
+   <!-- stadion -->
+   <path d="M20 240 Q300 150 580 240 L580 270 L20 270Z" fill="#203f6b"/>
+   <path d="M40 240 Q300 170 560 240" stroke="#2f5a92" stroke-width="5" fill="none"/>
+   <path d="M60 252 Q300 190 540 252" stroke="#2f5a92" stroke-width="4" fill="none" stroke-dasharray="6 7"/>
+   <g class="glow"><path d="M90 120 L20 270 L190 270Z" fill="url(#lg)"/><path d="M510 120 L410 270 L580 270Z" fill="url(#lg)"/></g>
+   <g fill="#3a5a86"><rect x="86" y="120" width="8" height="130"/><rect x="506" y="120" width="8" height="130"/></g>
+   <g fill="#fff6cf"><rect x="70" y="104" width="40" height="18" rx="3"/><rect x="490" y="104" width="40" height="18" rx="3"/></g>
+   <g fill="#e8d58a"><circle cx="78" cy="113" r="3"/><circle cx="90" cy="113" r="3"/><circle cx="102" cy="113" r="3"/><circle cx="498" cy="113" r="3"/><circle cx="510" cy="113" r="3"/><circle cx="522" cy="113" r="3"/></g>
+   <!-- teren -->
+   <rect y="262" width="600" height="60" fill="#1f8a4c"/>
+   <g fill="#24985a"><rect x="0" y="262" width="60" height="60"/><rect x="120" y="262" width="60" height="60"/><rect x="240" y="262" width="60" height="60"/><rect x="360" y="262" width="60" height="60"/><rect x="480" y="262" width="60" height="60"/></g>
+   <path d="M300 262v60M0 292h600" stroke="#ffffff55" stroke-width="2"/>
+   <circle cx="300" cy="292" r="22" stroke="#ffffff55" stroke-width="2" fill="none"/>
+   <!-- golovi -->
+   <g stroke="#fff" stroke-width="3" fill="none"><path d="M14 300v-30h34v30"/><path d="M552 300v-30h34v30"/></g>
+   <g stroke="#ffffff66" stroke-width="1"><path d="M20 270v30M28 270v30M36 270v30M44 270v30M14 280h34M14 290h34M558 270v30M566 270v30M574 270v30M582 270v30M552 280h34M552 290h34"/></g>
+   <!-- put -->
+   <rect y="322" width="600" height="118" fill="#2a3446"/>
+   <rect y="322" width="600" height="6" fill="#d7dde8"/>
+   <g class="dash" fill="#ffd24a"><rect x="0" y="386" width="60" height="8" rx="4"/><rect x="120" y="386" width="60" height="8" rx="4"/><rect x="240" y="386" width="60" height="8" rx="4"/><rect x="360" y="386" width="60" height="8" rx="4"/><rect x="480" y="386" width="60" height="8" rx="4"/><rect x="600" y="386" width="60" height="8" rx="4"/><rect x="720" y="386" width="60" height="8" rx="4"/></g>
+   <!-- table -->
+   <g class="sign"><rect x="0" y="282" width="6" height="44" fill="#9aa6b8"/><rect x="-46" y="250" width="98" height="36" rx="6" fill="#1d6fe0" stroke="#fff" stroke-width="3"/><text x="3" y="274" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="16" fill="#fff">TRENING →</text></g>
+   <g class="sign s2"><rect x="0" y="282" width="6" height="44" fill="#9aa6b8"/><rect x="-46" y="250" width="98" height="36" rx="6" fill="#e0342c" stroke="#fff" stroke-width="3"/><text x="3" y="274" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="16" fill="#fff">TURNIR →</text></g>
+   <!-- kola -->
+   <g transform="translate(150 0)">
+    <path d="M270 352 L420 330 L420 382 L270 382Z" fill="url(#beam)"/>
+    <g class="car">
+     <!-- lopte na krovu -->
+     <use href="#b" x="78" y="248" width="44" height="44"/>
+     <use href="#b" x="128" y="250" width="40" height="40"/>
+     <use href="#hat" x="80" y="232" width="34" height="27" transform="rotate(-10 97 245)"/>
+     <use href="#hat" x="132" y="236" width="31" height="25" transform="rotate(10 147 248)"/>
+     <rect x="68" y="286" width="116" height="8" rx="4" fill="#d7dde8"/>
+     <path d="M40 350 Q38 318 70 312 L92 292 Q100 286 112 286 L178 286 Q192 286 200 298 L214 314 Q262 318 268 344 L270 362 Q270 370 262 370 L48 370 Q40 370 40 362Z" fill="#ffc94a"/>
+     <path d="M100 296 L114 292 L144 292 L144 316 L82 316Z" fill="#9fd8ff"/>
+     <path d="M152 292 L178 292 Q186 292 192 300 L204 316 L152 316Z" fill="#9fd8ff"/>
+     <!-- dečaci u kolima -->
+     <circle cx="124" cy="308" r="9" fill="#f2c7a5"/><path d="M114 304 Q124 292 134 304" fill="#6b4226"/>
+     <circle cx="176" cy="309" r="8" fill="#f2c7a5"/><path d="M167 305 Q176 294 185 305" fill="#3a2616"/>
+     <path d="M146 318v46" stroke="#e0a92f" stroke-width="3"/>
+     <rect x="56" y="336" width="36" height="7" rx="3.5" fill="#fff"/>
+     <circle cx="264" cy="344" r="6" fill="#fff8c8"/>
+     <rect x="40" y="350" width="12" height="8" rx="3" fill="#ff5a4f"/>
+     <text x="150" y="358" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="13" fill="#0b1a2e">TAXI MAMA</text>
+     <g class="wh"><circle cx="92" cy="370" r="22" fill="#141b28"/><circle cx="92" cy="370" r="10" fill="#c5cede"/><path d="M92 360v20M82 370h20" stroke="#141b28" stroke-width="3"/></g>
+     <g class="wh"><circle cx="222" cy="370" r="22" fill="#141b28"/><circle cx="222" cy="370" r="10" fill="#c5cede"/><path d="M222 360v20M212 370h20" stroke="#141b28" stroke-width="3"/></g>
+    </g>
+    <g fill="#ffffff55"><rect x="-10" y="320" width="34" height="4" rx="2"/><rect x="-30" y="336" width="46" height="4" rx="2"/><rect x="-6" y="352" width="30" height="4" rx="2"/></g>
+   </g>
+  </svg>
+ </div>
+ <div class="msg">
+  <p class="to">Za Vuka i Pavla</p>
+  <h1>Moja dva golgetera <span class="bb"><svg aria-hidden="true"><use href="#b"/></svg><svg aria-hidden="true"><use href="#b"/></svg></span></h1>
+  <p class="t">Naša godina se ne meri mesecima, nego <b>treninzima, turnirima i kilometrima.</b> Kola su nam druga kuća: u njima se jedu sendviči, presvlače dresovi, traže izgubljene kopačke i prepričava svaki gol.</p>
+  <p class="t">Bila sam na tribini i promrzla i promukla od navijanja — i nijednom mi nije bilo žao. Svaki vaš gol, i svaki put kad ste ustali posle pada, gledala sam sa ponosom.</p>
+  <p class="t"><b>Ponosna sam na vas</b> — ne zbog rezultata, nego zbog toga kakvi ste drugovi u timu i kakva ste braća jedan drugom.</p>
+  <p class="t">Neka vam nova godina donese pune mreže, cela kolena i bar jedan slobodan vikend za sve nas četvoro.</p>
+  <p class="wish">Srećna Nova godina, Vuče i Pavle!</p>
+  <p class="sig">Vaša mama — vozač, navijač i najveći fan</p>
+ </div>
+</main>
+
+<style>
+.score{max-width:1200px;margin:0 auto 90px;padding:0 20px}
+.board{background:#06200f;border:4px solid #2fae62;border-radius:22px;padding:22px 24px;box-shadow:0 20px 60px #0008}
+.board h2{margin:0 0 14px;font:800 26px/1.1 "Baloo 2",sans-serif;color:var(--gold)}
+.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cells div{background:#0c2e1b;border-radius:14px;padding:14px 12px;text-align:center}
+.cells b{display:block;font:800 clamp(24px,3.4vw,36px)/1.1 "Baloo 2",sans-serif;color:var(--lime);text-shadow:0 0 14px #c6f43266}
+.cells span{font-size:15px;color:var(--soft)}
+@media(max-width:640px){.cells{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="score">
+ <div class="board">
+  <h2>Naša sezona 2026.</h2>
+  <div class="cells">
+   <div><b>∞</b><span>treninga</span></div>
+   <div><b>bezbroj</b><span>turnira</span></div>
+   <div><b>ko ih broji</b><span>pređenih kilometara</span></div>
+   <div><b>4</b><span>člana tima u kolima</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#mu{position:fixed;right:18px;bottom:18px;z-index:9;display:flex;align-items:center;gap:8px;background:var(--lime);color:#0b1a2e;border:0;border-radius:40px;padding:12px 18px;min-height:48px;font:700 16px Nunito,sans-serif;box-shadow:0 10px 30px #0008;cursor:pointer}
+#mu svg{width:20px;height:20px}
+#mu[aria-pressed=true]{background:var(--gold)}
+#mu:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+<button id="mu" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="2.2" fill="none"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="18" cy="16" r="3" fill="currentColor"/></svg><span>Pusti muziku</span></button>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const cv=$('#sn'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,f=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;f=Array.from({length:Math.min(90,Math.round(W/12))},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.4,s:.3+Math.random()*.8,d:Math.random()*6}))}
+function draw(){cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,255,255,.85)';for(const p of f){p.y+=p.s;p.d+=.012;p.x+=Math.sin(p.d)*.4;if(p.y>H){p.y=-4;p.x=Math.random()*W}cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}if(!still)requestAnimationFrame(draw)}
+addEventListener('resize',size);size();draw();
+
+const F=n=>({C:261.63,D:293.66,E:329.63,F:349.23,G:392,A:440,B:493.88})[n[0]]*2**(+n[1]-4);
+const mel='E5 1 E5 1 E5 2 E5 1 E5 1 E5 2 E5 1 G5 1 C5 1.5 D5 .5 E5 4 F5 1 F5 1 F5 1.5 F5 .5 F5 1 E5 1 E5 1 E5 .5 E5 .5 E5 1 D5 1 D5 1 E5 1 D5 2 G5 2'.split(' ');
+const bs=['C3','G3','C3','G3','F3','C3','G3','C3'];
+const B=.4;let ac,on=false,tm,pos=0,nt=0,bt=0,k=0,nb;
+function pl(f,t,d,v){const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),g2=ac.createGain();o.type='sine';o2.type='square';o.frequency.value=f;o2.frequency.value=f;g2.gain.value=.25;o.connect(g);o2.connect(g2);g2.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0008,t+.9);o.start(t);o2.start(t);o.stop(t+1);o2.stop(t+1)}
+function bell(t,v){const s=ac.createBufferSource(),h=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;h.type='highpass';h.frequency.value=6000;s.connect(h);h.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);s.start(t);s.stop(t+.18)}
+function tick(){const lim=ac.currentTime+.6;while(nt<lim){pl(F(mel[pos]),nt,+mel[pos+1]*B,.14);nt+=+mel[pos+1]*B;pos=(pos+2)%mel.length}
+while(bt<lim){pl(F(bs[(k>>1)%8]),bt,B,.12);bell(bt,.25);bell(bt+B/2,.15);bt+=B;k++}tm=setTimeout(tick,120)}
+$('#mu').addEventListener('click',e=>{const b=e.currentTarget;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(x){return}
+on=!on;b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Utišaj':'Pusti muziku';
+if(on){ac.resume();if(!nb){nb=ac.createBuffer(1,ac.sampleRate*.2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}pos=0;k=0;nt=bt=ac.currentTime+.1;tick()}else{clearTimeout(tm);ac.suspend().then(()=>{ac.close();ac=null;nb=null})}});
+}
+</script>
+</body>
+</html>

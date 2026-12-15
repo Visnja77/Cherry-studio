@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sneško koji je sanjao more</title>
+<meta name="claude:search" content="Personalizovana novogodišnja priča za dete na linku, primer za poklon. Šest kratkih ilustrovanih poglavlja o snešku koji sanja kofer pun mora i detetu koje mu donosi malo mora u dvorište. Ime, pol i mesto letovanja mogu da se promene za probu. Tamnoplava noćna slikovnica sa snegom i tirkiznim morem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--blue:#0b45a8;--deep:#06266b;--night:#041a4d;--sea:#2fd3d8;--sand:#f6dc9b;--snow:#f7fbff;--red:#e0342c;--gold:#ffc94a;--ink:#f7fbff;--soft:#cbd9f5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--deep);color:var(--ink);font:18px/1.65 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#sn{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sn" aria-hidden="true"></canvas>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <linearGradient id="skyK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd6ff"/><stop offset="1" stop-color="#c9f1ff"/></linearGradient>
+ <linearGradient id="seaK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14b8c8"/><stop offset="1" stop-color="#6ff0e6"/></linearGradient>
+ <clipPath id="kc"><rect x="8" y="40" width="184" height="116" rx="18"/></clipPath>
+ <!-- kofer pun mora -->
+ <symbol id="kofer" viewBox="0 0 200 175">
+  <path d="M70 40V10h60v30" stroke="#0b1430" stroke-width="7" fill="none" stroke-linejoin="round"/>
+  <rect x="62" y="4" width="76" height="12" rx="6" fill="#0b1430"/>
+  <g clip-path="url(#kc)">
+   <rect x="8" y="40" width="184" height="60" fill="url(#skyK)"/>
+   <circle cx="160" cy="62" r="12" fill="#fff3a8"/>
+   <rect x="8" y="96" width="184" height="60" fill="url(#seaK)"/>
+   <path class="wave" d="M8 104q12-6 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0" stroke="#e9fffd" stroke-width="3" fill="none"/>
+   <path d="M8 92q60-14 120-2l64 6v8H8z" fill="#f6dc9b"/>
+   <path d="M40 92q2-24 12-40" stroke="#7a4a22" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <g class="palm" fill="#1f9a4a"><path d="M52 52q-20-8-30 4 16-2 30-4z"/><path d="M52 52q-6-18 8-24-2 14-8 24z"/><path d="M52 52q18-10 30 0-16 0-30 0z"/><path d="M52 52q10 10 6 22-4-12-6-22z"/></g>
+  </g>
+  <rect x="8" y="40" width="184" height="116" rx="18" fill="none" stroke="#0b1430" stroke-width="7"/>
+  <path d="M40 156v10M160 156v10" stroke="#0b1430" stroke-width="10" stroke-linecap="round"/>
+ </symbol>
+ <!-- sneško -->
+ <symbol id="snesko" viewBox="0 0 160 220">
+  <g stroke="#6b4423" stroke-width="5" stroke-linecap="round" fill="none"><path d="M40 112L6 88M16 96l-6-16M120 112l34-26M144 94l10-14"/></g>
+  <circle cx="80" cy="168" r="50" fill="#f7fbff"/><circle cx="80" cy="104" r="38" fill="#eef5ff"/><circle cx="80" cy="52" r="30" fill="#f7fbff"/>
+  <path d="M56 182q24 10 48 0" stroke="#d6e4f7" stroke-width="5" fill="none"/>
+  <circle cx="80" cy="96" r="4" fill="#0b1430"/><circle cx="80" cy="114" r="4" fill="#0b1430"/>
+  <circle cx="70" cy="46" r="4" fill="#0b1430"/><circle cx="92" cy="46" r="4" fill="#0b1430"/>
+  <path d="M80 54l30 6-30 4z" fill="#ff8a1f"/>
+  <path d="M66 66q14 10 28 0" stroke="#0b1430" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M52 76q28 12 56 0l2 12q-30 12-60 0z" fill="#e0342c"/>
+  <path d="M96 84l10 34-14 2-6-30z" fill="#c42a23"/>
+ </symbol>
+ <!-- dete -->
+ <symbol id="dete" viewBox="0 0 90 160">
+  <path d="M22 70q23-10 46 0l10 70H12z" fill="#ff6f91"/>
+  <rect x="22" y="136" width="16" height="22" rx="6" fill="#2a3a6b"/><rect x="52" y="136" width="16" height="22" rx="6" fill="#2a3a6b"/>
+  <circle cx="45" cy="44" r="24" fill="#f4c8a6"/>
+  <path d="M20 40q0-30 25-30t25 30q-8-10-25-10t-25 10z" fill="#6b3f22"/>
+  <path d="M18 34q4-26 27-28t27 28z" fill="#2fd3d8"/><circle cx="45" cy="6" r="7" fill="#fff"/>
+  <rect x="16" y="30" width="58" height="9" rx="4.5" fill="#fff"/>
+  <circle cx="37" cy="46" r="3" fill="#0b1430"/><circle cx="53" cy="46" r="3" fill="#0b1430"/>
+  <path d="M38 56q7 6 14 0" stroke="#0b1430" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="31" cy="53" r="4" fill="#ff9aa8" opacity=".7"/><circle cx="59" cy="53" r="4" fill="#ff9aa8" opacity=".7"/>
+ </symbol>
+ <symbol id="skolj" viewBox="0 0 60 50"><path d="M30 46C10 44 2 30 6 18 14 6 46 6 54 18c4 12-4 26-24 28z" fill="#ffd3c2"/><path d="M30 46V12M30 46L14 14M30 46l16-32M30 46L8 24M30 46l22-22" stroke="#e8a48c" stroke-width="2.4"/><rect x="22" y="42" width="16" height="7" rx="3" fill="#e8a48c"/></symbol>
+ <symbol id="kofica" viewBox="0 0 60 60"><path d="M10 18h40l-6 38H16z" fill="#2a7cff"/><path d="M10 18q20-24 40 0" stroke="#0b1430" stroke-width="3" fill="none"/><rect x="8" y="14" width="44" height="8" rx="4" fill="#5aa0ff"/></symbol>
+ <symbol id="naoc" viewBox="0 0 80 30"><rect x="2" y="6" width="32" height="20" rx="9" fill="#0b1430"/><rect x="46" y="6" width="32" height="20" rx="9" fill="#0b1430"/><path d="M34 12q6-5 12 0" stroke="#0b1430" stroke-width="4" fill="none"/><path d="M8 10l8 0" stroke="#5a7bbf" stroke-width="3" stroke-linecap="round"/><path d="M52 10l8 0" stroke="#5a7bbf" stroke-width="3" stroke-linecap="round"/></symbol>
+</defs>
+</svg>
+
+<style>
+.cover{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;max-width:1240px;margin:auto;padding:40px 20px}
+.cover{background:var(--blue);box-shadow:0 0 0 100vmax var(--blue);clip-path:inset(0 -100vmax)}
+.kick{color:var(--gold);font-weight:700;margin:0 0 10px}
+.cover h1{font-size:clamp(44px,7vw,80px)}
+.cover h1 span{color:var(--sea)}
+.lead{color:var(--soft);font-size:19px;max-width:30em;margin:16px 0 22px}
+.go{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--night);border-radius:40px;padding:14px 26px;font-weight:700;text-decoration:none;min-height:48px}
+.art{width:100%;height:auto;display:block}
+.bub{animation:rise 3.2s ease-in-out infinite}
+.bub:nth-of-type(2){animation-delay:.5s}.bub:nth-of-type(3){animation-delay:1s}.bub:nth-of-type(4){animation-delay:1.5s}
+@keyframes rise{50%{transform:translateY(-6px);opacity:.75}}
+.float{animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+.wave{animation:wv 2.4s linear infinite}
+@keyframes wv{to{transform:translateX(-24px)}}
+.palm{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(6deg)}}
+.try{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;background:#ffffff14;border:1px solid #ffffff2a;border-radius:20px;padding:16px 18px}
+.try strong{color:var(--gold)}
+.try label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.try input{width:10em;min-height:44px;font-size:16px;padding:8px 12px;border-radius:12px;border:2px solid #ffffff55;background:var(--night);color:var(--ink)}
+.seg{display:inline-flex;border:2px solid #ffffff55;border-radius:12px;overflow:hidden}
+.seg button{background:none;border:0;color:var(--soft);padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--snow);color:var(--night);font-weight:700}
+.note{font-size:13px;color:var(--soft);width:100%;margin:0}
+@media(max-width:820px){.cover{grid-template-columns:1fr;padding-top:24px}}
+</style>
+<header class="cover">
+ <div>
+  <p class="kick">Novogodišnja priča · <span class="g" data-m="glavni junak" data-z="glavna junakinja">glavna junakinja</span>: <span class="ime">Nina</span></p>
+  <h1>Sneško koji je sanjao <span>more</span></h1>
+  <p class="lead">Šest kratkih poglavlja o jednom snešku, jednom koferu punom mora i detetu koje je smislilo kako da ga obraduje.</p>
+  <a class="go" href="#p1">Počni da čitaš ↓</a>
+ </div>
+ <svg class="art" viewBox="0 0 600 520" role="img" aria-label="Sneško u snegu sanja, a iznad njega u mehurićima lebdi kofer u kome je more sa palmom">
+  <rect width="600" height="520" fill="#0b45a8"/>
+  <path d="M0 430q150-40 300-10t300-10v110H0z" fill="#e6f0ff"/>
+  <use href="#snesko" x="70" y="250" width="160" height="220"/>
+  <g fill="#d9f4ff" stroke="#fff" stroke-width="2"><circle class="bub" cx="210" cy="270" r="9"/><circle class="bub" cx="240" cy="235" r="13"/><circle class="bub" cx="275" cy="200" r="17"/><circle class="bub" cx="300" cy="170" r="11"/></g>
+  <g class="float"><use href="#kofer" x="290" y="20" width="280" height="245"/></g>
+ </svg>
+ <div class="try">
+  <strong>Probaj sa svojim detetom:</strong>
+  <label>Ime <input id="iIme" type="text" value="Nina" maxlength="16" autocomplete="off"></label>
+  <span class="seg" role="group" aria-label="Pol"><button type="button" data-p="z" aria-pressed="true">Devojčica</button><button type="button" data-p="m" aria-pressed="false">Dečak</button></span>
+  <label>Letovali ste <input id="iMesto" type="text" value="u Grčkoj" maxlength="24" autocomplete="off"></label>
+  <p class="note">Primer priče, izmišljeno dete. U pravoj priči su ime, letovanje i sitnice koje samo vaša porodica zna.</p>
+ </div>
+</header>
+
+<style>
+.ch{max-width:1240px;margin:auto;padding:70px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;scroll-margin-top:10px}
+.ch:nth-of-type(even) .pic{order:2}
+.pic{border-radius:28px;overflow:hidden;box-shadow:0 24px 60px #0007;border:6px solid #ffffff1f}
+.num{font:600 28px/1 Caveat,cursive;color:var(--gold);margin:0 0 6px}
+.ch h2{font-size:clamp(30px,4.4vw,46px);margin-bottom:16px}
+.ch p.t{color:var(--soft);margin:0 0 14px;max-width:32em}
+.ch p.t b,.ime,.mesto{color:var(--ink)}
+.mini{display:inline-block;width:1.3em;height:1em;vertical-align:-.12em}
+@media(max-width:820px){.ch{grid-template-columns:1fr;padding:44px 20px}.ch:nth-of-type(even) .pic{order:0}}
+</style>
+<main>
+ <section class="ch" id="p1">
+  <div class="pic"><svg class="art" viewBox="0 0 600 420" role="img" aria-label="Dete vezuje crveni šal novom snešku u dvorištu ispred kuće">
+   <rect width="600" height="420" fill="#8fc4ff"/><circle cx="500" cy="80" r="40" fill="#fff6c8"/>
+   <path d="M330 300V170l90-60 90 60v130z" fill="#f3e2c7"/><path d="M310 176l110-76 110 76" stroke="#c0392b" stroke-width="18" fill="none" stroke-linejoin="round"/>
+   <rect x="360" y="200" width="44" height="44" rx="4" fill="#ffd96a" stroke="#7a4a22" stroke-width="5"/><rect x="440" y="230" width="40" height="70" rx="4" fill="#7a4a22"/>
+   <path d="M0 300q300-40 600 0v120H0z" fill="#f7fbff"/>
+   <use href="#snesko" x="120" y="150" width="160" height="220"/>
+   <use href="#dete" x="250" y="230" width="90" height="160"/>
+   <path d="M266 290q-30-10-50-14" stroke="#f4c8a6" stroke-width="10" stroke-linecap="round"/>
+  </svg></div>
+  <div><p class="num">Prvo poglavlje</p><h2>Sneško sa crvenim šalom</h2>
+   <p class="t">Prvog snežnog jutra <span class="ime">Nina</span> je <span class="g" data-m="istrčao" data-z="istrčala">istrčala</span> u dvorište sa jaknom preko pidžame. <span class="g" data-m="Kotrljao" data-z="Kotrljala">Kotrljala</span> je grudvu dok nije postala veća od <span class="g" data-m="njega samog" data-z="nje same">nje same</span>, pa još jednu, pa malu za glavu.</p>
+   <p class="t">Za nos je <span class="g" data-m="uzeo" data-z="uzela">uzela</span> šargarepu iz frižidera, za ruke dve grančice, a oko vrata mu je <span class="g" data-m="vezao" data-z="vezala">vezala</span> svoj crveni šal. „Sad si moj", <span class="g" data-m="rekao" data-z="rekla">rekla</span> je.</p>
+   <p class="t">Sneško nije rekao ništa. <b>Ali kao da se nasmešio.</b></p></div>
+ </section>
+
+ <section class="ch" id="p2">
+  <div class="pic"><svg class="art" viewBox="0 0 600 420" role="img" aria-label="Kroz prozor se vidi sneško iz koga se dižu mehurići do kofera punog mora na noćnom nebu">
+   <rect width="600" height="420" fill="#06266b"/>
+   <g fill="#fff"><circle cx="60" cy="50" r="2"/><circle cx="180" cy="30" r="1.6"/><circle cx="540" cy="60" r="2"/><circle cx="420" cy="20" r="1.4"/><circle cx="120" cy="140" r="1.4"/></g>
+   <path d="M0 340q300-30 600 0v80H0z" fill="#dfeaff"/>
+   <use href="#snesko" x="80" y="200" width="110" height="152"/>
+   <g fill="#d9f4ff" stroke="#fff" stroke-width="2"><circle class="bub" cx="190" cy="210" r="7"/><circle class="bub" cx="215" cy="180" r="10"/><circle class="bub" cx="245" cy="150" r="13"/><circle class="bub" cx="275" cy="125" r="8"/></g>
+   <g class="float"><use href="#kofer" x="270" y="20" width="230" height="200"/></g>
+   <path d="M0 0h600v420H0zM24 24v372h552V24z" fill="#3b2414" fill-rule="evenodd"/>
+   <path d="M300 24v372M24 210h552" stroke="#3b2414" stroke-width="12"/>
+  </svg></div>
+  <div><p class="num">Drugo poglavlje</p><h2>Kofer na nebu</h2>
+   <p class="t">Te noći <span class="ime">Nina</span> nije <span class="g" data-m="mogao" data-z="mogla">mogla</span> da zaspi. <span class="g" data-m="Provirio" data-z="Provirila">Provirila</span> je kroz prozor i <span class="g" data-m="ostao" data-z="ostala">ostala</span> bez daha.</p>
+   <p class="t">Iz sneškove glave dizali su se mali, svetli mehurići, jedan za drugim, sve više i više. A gore, iznad krova, lebdeo je kofer.</p>
+   <p class="t">Ne običan kofer. Umesto odeće, u njemu je bilo <b>more</b>: pravo, tirkizno, sa talasima, belim peskom i palmom koja se njiše. Sneško je sanjao more.</p></div>
+ </section>
+
+ <section class="ch" id="p3">
+  <div class="pic"><svg class="art" viewBox="0 0 600 420" role="img" aria-label="Zabrinuti sneško i dete sede jedno pored drugog, a sunce u koferu iznad njih je prekriženo">
+   <rect width="600" height="420" fill="#2d5fc4"/>
+   <path d="M0 320q300-30 600 0v100H0z" fill="#eef5ff"/>
+   <use href="#snesko" x="150" y="140" width="160" height="220"/>
+   <path d="M276 196q8 14 0 22-8-8 0-22z" fill="#7fd6ff"/>
+   <use href="#dete" x="330" y="220" width="85" height="150"/>
+   <g opacity=".85"><use href="#kofer" x="390" y="40" width="170" height="150"/></g>
+   <circle cx="520" cy="190" r="26" fill="#ffc94a"/><path d="M500 170l40 40M540 170l-40 40" stroke="#e0342c" stroke-width="7" stroke-linecap="round"/>
+  </svg></div>
+  <div><p class="num">Treće poglavlje</p><h2>Šta sneško ne sme</h2>
+   <p class="t">Ujutru je <span class="ime">Nina</span> <span class="g" data-m="seo" data-z="sela">sela</span> pored sneška i dugo <span class="g" data-m="razmišljao" data-z="razmišljala">razmišljala</span>. More je tamo gde je sunce. A sunce i sneško ne idu zajedno.</p>
+   <p class="t">Jedan dan na plaži i od njega bi ostali samo šargarepa, šal i lokvica.</p>
+   <p class="t">„Ne možeš ti na more", <span class="g" data-m="rekao" data-z="rekla">rekla</span> mu je tiho. Sneško je ćutao. A kofer je i dalje lebdeo iznad krova, <b>malo tužniji nego noću.</b></p></div>
+ </section>
+
+ <section class="ch" id="p4">
+  <div class="pic"><svg class="art" viewBox="0 0 600 420" role="img" aria-label="Otvorena kartonska kutija sa natpisom LETO iz koje vire kofica, naočare, školjka i fotografija sa mora">
+   <rect width="600" height="420" fill="#1b3f8f"/>
+   <rect x="0" y="330" width="600" height="90" fill="#2a2440"/>
+   <path d="M150 200h300v170H150z" fill="#c89458"/><path d="M150 200l-50-50h300l50 50z" fill="#dcae72"/><path d="M450 200l60-60" stroke="#b07a40" stroke-width="10"/>
+   <text x="300" y="300" text-anchor="middle" font-family="Caveat,cursive" font-weight="600" font-size="58" fill="#5a3412">LETO</text>
+   <use href="#kofica" x="170" y="110" width="100" height="100"/>
+   <g transform="rotate(-8 360 140)"><rect x="300" y="70" width="120" height="110" fill="#fff"/><rect x="310" y="80" width="100" height="74" fill="#14b8c8"/><rect x="310" y="80" width="100" height="34" fill="#9be3ff"/><circle cx="360" cy="140" r="12" fill="#f4c8a6"/><path d="M346 156q14-10 28 0v-2" fill="#ff6f91"/></g>
+   <use href="#skolj" x="250" y="150" width="70" height="58"/>
+   <use href="#naoc" x="400" y="160" width="100" height="38"/>
+   <g fill="#ffc94a"><circle cx="110" cy="80" r="4"/><circle cx="500" cy="70" r="3"/><circle cx="80" cy="240" r="3"/></g>
+  </svg></div>
+  <div><p class="num">Četvrto poglavlje</p><h2>Kutija na kojoj piše LETO</h2>
+   <p class="t">A onda se <span class="ime">Nina</span> <span class="g" data-m="setio" data-z="setila">setila</span>. Ako sneško ne može na more, <b>more može do sneška!</b></p>
+   <p class="t"><span class="g" data-m="Otrčao" data-z="Otrčala">Otrčala</span> je u podrum i <span class="g" data-m="izvukao" data-z="izvukla">izvukla</span> kutiju na kojoj je mamin rukopis pisao LETO. Unutra je mirisalo na kremu za sunčanje.</p>
+   <p class="t">Plava kofica. Naočare za sunce. Školjka sa plaže, od prošlog leta <span class="mesto">u Grčkoj</span>. I fotografija na kojoj se smeje do ušiju, sa morem iza leđa.</p></div>
+ </section>
+
+ <section class="ch" id="p5">
+  <div class="pic"><svg class="art" viewBox="0 0 600 420" role="img" aria-label="Sneško sa naočarima za sunce stoji pored plave kofice, a iz otvorenog kofera iznad njega pada mali talas i pesak">
+   <rect width="600" height="420" fill="#9fd2ff"/>
+   <path d="M0 310q300-30 600 0v110H0z" fill="#f7fbff"/>
+   <ellipse cx="250" cy="352" rx="120" ry="22" fill="#6ff0e6" opacity=".8"/>
+   <path class="wave" d="M150 350q12-6 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0" stroke="#fff" stroke-width="3" fill="none"/>
+   <use href="#snesko" x="150" y="120" width="160" height="220"/>
+   <use href="#naoc" x="200" y="155" width="62" height="24"/>
+   <use href="#kofica" x="330" y="290" width="70" height="70"/>
+   <use href="#skolj" x="292" y="170" width="34" height="28"/>
+   <g transform="rotate(10 120 300)"><rect x="90" y="250" width="60" height="56" fill="#fff"/><rect x="95" y="255" width="50" height="38" fill="#14b8c8"/></g>
+   <g class="float"><use href="#kofer" x="360" y="10" width="190" height="166"/></g>
+   <path d="M410 150q-30 60-120 70" stroke="#2fd3d8" stroke-width="14" fill="none" stroke-linecap="round" opacity=".85"/>
+   <g fill="#f6dc9b"><circle cx="330" cy="200" r="3"/><circle cx="350" cy="180" r="2.5"/><circle cx="310" cy="215" r="2.5"/><circle cx="370" cy="200" r="2"/></g>
+  </svg></div>
+  <div><p class="num">Peto poglavlje</p><h2>Malo more u dvorištu</h2>
+   <p class="t"><span class="ime">Nina</span> je <span class="g" data-m="napunio" data-z="napunila">napunila</span> plavu koficu vodom i <span class="g" data-m="postavio" data-z="postavila">postavila</span> je snešku do nogu, kao da je talas upravo stigao. Na glavu mu je <span class="g" data-m="stavio" data-z="stavila">stavila</span> naočare, a uz uvo mu je <span class="g" data-m="prislonio" data-z="prislonila">prislonila</span> školjku, onu u kojoj se čuje more ako dobro slušaš.</p>
+   <p class="t">Fotografiju je <span class="g" data-m="zabo" data-z="zabola">zabola</span> u sneg, da sneško vidi kako more izgleda leti.</p>
+   <p class="t">I tada se desilo nešto čudno. Kofer iznad krova se polako spustio i otvorio, a u dvorište je pao jedan mali, slani talas i nekoliko zrnaca toplog peska. <b>Taman toliko da sneško oseti more. A da se ne istopi.</b></p></div>
+ </section>
+
+ <section class="ch" id="p6">
+  <div class="pic"><svg class="art" viewBox="0 0 600 420" role="img" aria-label="Zatvoren kofer odleće među zvezde, a dete i sneško mu mašu">
+   <rect width="600" height="420" fill="#041a4d"/>
+   <g fill="#fff"><circle cx="70" cy="60" r="2"/><circle cx="150" cy="110" r="1.6"/><circle cx="260" cy="40" r="2.2"/><circle cx="520" cy="140" r="1.6"/><circle cx="560" cy="40" r="2"/><circle cx="330" cy="120" r="1.4"/></g>
+   <g class="float"><g transform="translate(380 30) rotate(-12)"><rect x="0" y="30" width="130" height="86" rx="14" fill="#2fd3d8" stroke="#0b1430" stroke-width="6"/><path d="M45 30V8h40v22" stroke="#0b1430" stroke-width="6" fill="none"/><rect x="0" y="66" width="130" height="10" fill="#ffc94a"/><circle cx="65" cy="71" r="9" fill="#e0342c"/></g></g>
+   <path d="M380 160q-60 40-140 50" stroke="#ffc94a" stroke-width="3" stroke-dasharray="4 10" fill="none" stroke-linecap="round"/>
+   <path d="M0 330q300-30 600 0v90H0z" fill="#dfeaff"/>
+   <use href="#snesko" x="100" y="160" width="140" height="192"/>
+   <use href="#dete" x="250" y="220" width="85" height="150"/>
+   <path d="M318 284l20-34" stroke="#f4c8a6" stroke-width="10" stroke-linecap="round"/>
+  </svg></div>
+  <div><p class="num">Šesto poglavlje</p><h2>Kofer za sledeću godinu</h2>
+   <p class="t">Uveče je kofer ponovo poleteo. Ali sada u njemu nije bilo mora. Sneško je u njega spakovao nešto novo: <b>san o sledećem letu</b>, o novoj školjki i o talasima do kojih će <span class="ime">Nina</span> stići kad dođe vreme.</p>
+   <p class="t"><span class="ime">Nina</span> mu je <span class="g" data-m="mahao" data-z="mahala">mahala</span> sve dok kofer nije postao zvezdica među zvezdama.</p>
+   <p class="t">Šta je tačno u njemu? Videćeš leti.</p></div>
+ </section>
+</main>
+
+<style>
+.end{background:var(--blue);padding:70px 20px 110px;text-align:center}
+.end .wish{font:600 clamp(36px,6vw,60px)/1.1 Caveat,cursive;color:var(--gold);margin:0 0 6px}
+.end .sig{font:600 28px Caveat,cursive;color:var(--sea);margin:0 0 40px}
+.ad{max-width:760px;margin:auto;background:var(--night);border-radius:24px;padding:28px 24px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:center;text-align:left}
+.ad h3{font:800 26px/1.15 "Baloo 2",sans-serif;margin:0 0 8px}
+.ad p{margin:0;color:var(--soft)}
+.ad p b{color:var(--ink)}
+@media(max-width:560px){.ad{grid-template-columns:1fr;text-align:center}.ad svg{margin:auto}}
+</style>
+<footer class="end">
+ <p class="wish">Srećna Nova godina, <span class="ime">Nina</span>!</p>
+ <p class="sig">Od mame i tate</p>
+ <div class="ad">
+  <svg viewBox="0 0 200 175" width="120" height="105" aria-hidden="true"><use href="#kofer"/></svg>
+  <div><h3>Ovakva priča za vaše dete</h3>
+   <p>Sa njegovim imenom, vašim letovanjem i sitnicama koje samo vi znate. Stiže kao link, kao poklon za Novu godinu.<br><b>Pišite na Instagram @studio.vlacic ili na Facebook: Studio Vlačić</b></p></div>
+ </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+let pol='z';
+function apply(){
+ const ime=($('#iIme').value.trim()||'Nina'),mesto=($('#iMesto').value.trim()||'na moru');
+ $$('.ime').forEach(e=>e.textContent=ime);
+ $$('.mesto').forEach(e=>e.textContent=mesto);
+ $$('.g').forEach(e=>e.textContent=e.dataset[pol]);
+}
+$('#iIme').addEventListener('input',apply);
+$('#iMesto').addEventListener('input',apply);
+$$('.seg button').forEach(b=>b.addEventListener('click',()=>{pol=b.dataset.p;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));apply()}));
+
+const cv=$('#sn'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,f=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;f=Array.from({length:Math.min(80,Math.round(W/14))},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.4,s:.3+Math.random()*.7,d:Math.random()*6}))}
+function draw(){cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,255,255,.85)';for(const p of f){p.y+=p.s;p.d+=.012;p.x+=Math.sin(p.d)*.4;if(p.y>H){p.y=-4;p.x=Math.random()*W}cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}if(!still)requestAnimationFrame(draw)}
+addEventListener('resize',size);size();draw();
+}
+</script>
+</body>
+</html>
