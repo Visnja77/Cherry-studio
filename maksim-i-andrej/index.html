@@ -170,15 +170,17 @@ function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;f=Array.from({leng
 function draw(){cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,255,255,.85)';for(const p of f){p.y+=p.s;p.d+=.012;p.x+=Math.sin(p.d)*.4;if(p.y>H){p.y=-4;p.x=Math.random()*W}cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}if(!still)requestAnimationFrame(draw)}
 addEventListener('resize',size);size();draw();
 
-const N={C3:130.81,F3:174.61,G3:196,A3:220,C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25};
-const mel='C4 2 E4 2 G4 2 G4 2 A4 2 G4 2 E4 4 F4 2 A4 2 C5 2 C5 2 B4 2 A4 2 G4 4 E4 2 G4 2 C5 3 B4 1 A4 2 G4 2 F4 2 E4 2 D4 4 E4 2 G4 2 C5 2 D5 2 E5 3 D5 1 C5 8'.split(' ');
-const bass=['C3','F3','C3','G3','A3','F3','G3','C3'];
-const E8=.26;let ac,on=false,tm,pos=0,nt=0,st=0;
-function tone(fr,t,d,v){const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),g2=ac.createGain();o.type='triangle';o2.type='sine';o.frequency.value=fr;o2.frequency.value=fr*2;g2.gain.value=.2;o.connect(g);o2.connect(g2);g2.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+Math.max(.9,d*1.5));o.start(t);o2.start(t);o.stop(t+d*1.6+.2);o2.stop(t+d*1.6+.2)}
-function tick(){while(nt<ac.currentTime+.6){const d=+mel[pos+1]*E8;tone(N[mel[pos]],nt,d,.16);const b=Math.round((nt-st)/E8);if(b%8===0)tone(N[bass[Math.floor(b/8)%bass.length]],nt,8*E8,.07);nt+=d;pos+=2;if(pos>=mel.length){pos=0;nt+=E8*4;st=nt}}tm=setTimeout(tick,120)}
+const F=n=>({C:261.63,D:293.66,E:329.63,F:349.23,G:392,A:440,B:493.88})[n[0]]*2**(+n[1]-4);
+const mel='E5 1 E5 1 E5 2 E5 1 E5 1 E5 2 E5 1 G5 1 C5 1.5 D5 .5 E5 4 F5 1 F5 1 F5 1.5 F5 .5 F5 1 E5 1 E5 1 E5 .5 E5 .5 E5 1 D5 1 D5 1 E5 1 D5 2 G5 2'.split(' ');
+const bs=['C3','G3','C3','G3','F3','C3','G3','C3'];
+const B=.4;let ac,on=false,tm,pos=0,nt=0,bt=0,k=0,nb;
+function pl(f,t,d,v){const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),g2=ac.createGain();o.type='sine';o2.type='square';o.frequency.value=f;o2.frequency.value=f;g2.gain.value=.25;o.connect(g);o2.connect(g2);g2.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0008,t+.9);o.start(t);o2.start(t);o.stop(t+1);o2.stop(t+1)}
+function bell(t,v){const s=ac.createBufferSource(),h=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;h.type='highpass';h.frequency.value=6000;s.connect(h);h.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);s.start(t);s.stop(t+.18)}
+function tick(){const lim=ac.currentTime+.6;while(nt<lim){pl(F(mel[pos]),nt,+mel[pos+1]*B,.14);nt+=+mel[pos+1]*B;pos=(pos+2)%mel.length}
+while(bt<lim){pl(F(bs[(k>>1)%8]),bt,B,.12);bell(bt,.25);bell(bt+B/2,.15);bt+=B;k++}tm=setTimeout(tick,120)}
 $('#mu').addEventListener('click',e=>{const b=e.currentTarget;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(x){return}
 on=!on;b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Utišaj':'Pusti muziku';
-if(on){ac.resume();pos=0;nt=st=ac.currentTime+.1;tick()}else{clearTimeout(tm);ac.suspend().then(()=>{ac.close();ac=null})}});
+if(on){ac.resume();if(!nb){nb=ac.createBuffer(1,ac.sampleRate*.2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}pos=0;k=0;nt=bt=ac.currentTime+.1;tick()}else{clearTimeout(tm);ac.suspend().then(()=>{ac.close();ac=null;nb=null})}});
 }
 </script>
 </body>
